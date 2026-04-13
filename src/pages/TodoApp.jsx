@@ -1,17 +1,43 @@
-import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import { tambahTugas, hapusSemua } from '../features/todo/todoSlice';
+import React, { useState } from "react"; // Tambahin useState di sini
+import { useSelector, useDispatch } from "react-redux";
+import { tambahTugas, hapusSemua } from "../features/todo/todoSlice";
 
 const TodoApp = () => {
+  const [inputTugas, setInputTugas] = useState("");
+
   const listTugas = useSelector((state) => state.todo.listTugas);
   const dispatch = useDispatch();
+
+  const handleTambah = () => {
+    if (inputTugas.trim() !== "") {
+      dispatch(tambahTugas(inputTugas));
+
+      setInputTugas("");
+    }
+  };
 
   return (
     <div className="container">
       <h2>Daftar Tugas</h2>
-      <button onClick={() => dispatch(tambahTugas("Belajar React"))}>
-        Tambah Tugas Belajar
-      </button>
+
+      <div style={{ display: "flex", gap: "10px", marginBottom: "15px" }}>
+        <input
+          type="text"
+          value={inputTugas}
+          onChange={(e) => setInputTugas(e.target.value)}
+          placeholder="Tulis tugas di sini..."
+          style={{
+            flex: 1,
+            padding: "10px",
+            borderRadius: "8px",
+            border: "1px solid #ddd",
+          }}
+        />
+        <button onClick={handleTambah} style={{ marginBottom: 0 }}>
+          Tambah
+        </button>
+      </div>
+
       <button className="btn-delete" onClick={() => dispatch(hapusSemua())}>
         Bersihkan Semua
       </button>
