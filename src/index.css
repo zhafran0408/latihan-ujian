@@ -1,0 +1,104 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+  --jp-black: #2d3436;
+  --jp-gray: #f2f2f2;
+  --jp-border: #e0e0e0;
+  --jp-accent: #d63031; /* Warna merah khas bendera Jepang */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff; /* Putih bersih */
+  color: var(--jp-black);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  margin-top: 100px;
+  width: 90%;
+  max-width: 380px;
+  padding: 40px;
+  border: 1px solid var(--jp-border); /* Border tipis khas desain Jepang */
+}
+
+h2 {
+  font-weight: 300; /* Tipis biar elegan */
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+  margin-bottom: 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--jp-black);
+  padding-bottom: 10px;
+}
+
+/* Button Styling */
+button {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--jp-black);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+/* Hover effect: Hitam penuh */
+button:first-of-type:hover {
+  background-color: var(--jp-black);
+  color: white;
+}
+
+/* Tombol Hapus: Gaya Jepang Modern */
+.btn-delete {
+  border: 1px solid var(--jp-border);
+  color: #999;
+}
+
+.btn-delete:hover {
+  border-color: var(--jp-accent);
+  color: var(--jp-accent);
+}
+
+/* List UI */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--jp-gray);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.05rem;
+}
+
+li::before {
+  content: "—"; /* Karakter simpel sebagai bullet */
+  margin-right: 15px;
+  color: var(--jp-accent);
+}
+
+/* Animasi simpel */
+li {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
